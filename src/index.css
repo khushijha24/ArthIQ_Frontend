@@ -1,0 +1,167 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* ---- ArthIQ design tokens ---- */
+
+  /* Surfaces */
+  --color-canvas: #090C12;
+  --color-surface: #12161F;
+  --color-surface-raised: #1A2030;
+  --color-surface-overlay: #1F2637;
+  --color-border: #232A3A;
+  --color-border-soft: #1B2130;
+
+  /* Ink */
+  --color-ink: #EDEFF3;
+  --color-ink-muted: #8A93A8;
+  --color-ink-faint: #565F73;
+
+  /* Signal (growth / primary) */
+  --color-signal: #33E0A1;
+  --color-signal-dim: #1B7A5A;
+  --color-signal-soft: #10251E;
+
+  /* Intelligence (AI / secondary) */
+  --color-intel: #7B7FFF;
+  --color-intel-dim: #4A4DBF;
+  --color-intel-soft: #191A33;
+
+  /* Alert / negative */
+  --color-alert: #FF6B6B;
+  --color-alert-soft: #2A1417;
+
+  /* Gold (asset-class accent) */
+  --color-gold: #E8B04B;
+  --color-gold-soft: #2A2011;
+
+  /* Fonts */
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+
+  /* Shadows */
+  --shadow-glow-signal: 0 0 0 1px rgba(51,224,161,0.15), 0 8px 24px -8px rgba(51,224,161,0.25);
+  --shadow-glow-intel: 0 0 0 1px rgba(123,127,255,0.15), 0 8px 24px -8px rgba(123,127,255,0.25);
+  --shadow-card: 0 1px 0 0 rgba(255,255,255,0.03) inset, 0 12px 32px -16px rgba(0,0,0,0.6);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    background-image:
+      radial-gradient(circle at 15% 0%, rgba(123,127,255,0.08), transparent 40%),
+      radial-gradient(circle at 85% 20%, rgba(51,224,161,0.06), transparent 35%);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background: var(--color-signal);
+    color: var(--color-canvas);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-surface-raised);
+    border-radius: 999px;
+    border: 2px solid var(--color-canvas);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+  .text-gradient-signal {
+    background: linear-gradient(120deg, var(--color-signal) 0%, #8CF0CE 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-gradient-intel {
+    background: linear-gradient(120deg, var(--color-intel) 0%, #B4B6FF 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-gradient-brand {
+    background: linear-gradient(120deg, var(--color-signal) 0%, var(--color-intel) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .card-surface {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-card);
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes arthiq-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes loader-slide {
+  0% { transform: translateX(-100%); }
+  50% { transform: translateX(150%); }
+  100% { transform: translateX(-100%); }
+}
+@keyframes arthiq-pop-in {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(0.96); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+.arthiq-fade-in {
+  animation: arthiq-fade-in 150ms ease-out;
+}
+.arthiq-pop-in {
+  animation: arthiq-pop-in 150ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
