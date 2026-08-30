@@ -150,6 +150,13 @@
   from { opacity: 0; transform: translate(-50%, -50%) scale(0.96); }
   to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 }
+@keyframes arthiq-slide-in-left {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+.arthiq-slide-in-left {
+  animation: arthiq-slide-in-left 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
 .arthiq-fade-in {
   animation: arthiq-fade-in 150ms ease-out;
 }

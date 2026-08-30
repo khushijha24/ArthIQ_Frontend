@@ -1,24 +1,8 @@
 import { NavLink } from 'react-router-dom'
-import {
-  LayoutGrid,
-  GitCompareArrows,
-  Target,
-  PieChart,
-  Waypoints,
-  Sparkles,
-  Settings,
-} from 'lucide-react'
+import { Sparkles } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { LogoMark } from '@/components/shared/logo-mark'
-
-const NAV_ITEMS = [
-  { to: '/app', label: 'Dashboard', icon: LayoutGrid, end: true },
-  { to: '/app/compare', label: 'Compare Products', icon: GitCompareArrows },
-  { to: '/app/goals', label: 'Goal Planner', icon: Target },
-  { to: '/app/portfolio', label: 'Portfolio Analyzer', icon: PieChart },
-  { to: '/app/simulator', label: 'Scenario Simulator', icon: Waypoints },
-  { to: '/app/insights', label: 'AI Insights', icon: Sparkles },
-]
+import { NAV_ITEMS, SETTINGS_NAV_ITEM } from '@/constants/nav-items'
 
 export function Sidebar() {
   return (
@@ -57,7 +41,7 @@ export function Sidebar() {
           General
         </span>
         <NavLink
-          to="/app/settings"
+          to={SETTINGS_NAV_ITEM.to}
           className={({ isActive }) =>
             cn(
               'group flex items-center gap-3 rounded-[var(--radius-md)] px-3 py-2.5 text-sm font-medium transition-colors',
@@ -67,8 +51,8 @@ export function Sidebar() {
             )
           }
         >
-          <Settings size={17} strokeWidth={2} />
-          Settings
+          <SETTINGS_NAV_ITEM.icon size={17} strokeWidth={2} />
+          {SETTINGS_NAV_ITEM.label}
         </NavLink>
       </nav>
 
