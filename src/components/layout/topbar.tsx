@@ -35,7 +35,7 @@ export function Topbar({ title, subtitle }: TopbarProps) {
   const handleLogout = () => {
     logout()
     toast('Logged out')
-    navigate('/login', { replace: true })
+    navigate('/', { replace: true })
   }
 
   return (

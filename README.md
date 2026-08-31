@@ -39,14 +39,14 @@ Poora application ek **single-page app** hai (matlab page reload nahi hota, sab 
 ### 1.1 Landing Page (jab koi pehli baar site kholta hai)
 - Ek marketing type ka homepage hai
 - Upar ek animated graphic hai jisme saare products (savings, FD, stocks, gold, etc.) ek center "AI Engine" se connect hote dikhte hain — ye hamara signature/branding element hai
-- Live stock market ticker (Nifty, Sensex, Gold rate, USD/INR) — **ab ye ek marquee ki tarah continuously scroll hota hai** (jaise news channel ke neeche wali breaking news patti), hover karoge toh ruk jaayega taaki padh sako. Abhi ye numbers fake/dummy hain, real API se baad mein aayenge
+- Live stock market ticker (Nifty, Sensex, Gold rate, USD/INR) — **ab ye ek marquee ki tarah continuously scroll hota hai** (jaise news channel ke neeche wali breaking news line), hover karoge toh ruk jaayega taaki padh sako. Abhi ye numbers fake/dummy hain, real API se baad mein aayenge
 - "Get Started" aur "Log in" button hai jo Signup/Login page pe le jaate hain
 - Neeche capabilities section hai (Compare, Plan Goals, Analyze Portfolio, Simulate) aur ek "AI insight example" card
 - Upar nav mein "Capabilities", "AI Engine", "Get Started" links hain — click karne pe **smooth scroll** hoke us section tak le jaate hain (pehle isme bug tha, ek link kaam nahi karta tha, ab fix hai)
 
 ### 1.2 Login Page aur Signup Page
 - Normal email-password wala form hai
-- Form mein validation lagi hui hai (matlab agar koi galat email daalega ya password chota hoga toh error dikhega) — ye **Zod** naam ki library se ho raha hai (isके baare में neeche batayenge)
+- Form mein validation lagi hui hai (matlab agar koi galat email daalega ya password chota hoga toh error dikhega) — ye **Zod** naam ki library se ho raha hai (iske baare m neeche batayenge)
 - Submit karne pe ek **toast notification** (chhota popup neeche-right corner mein) dikhta hai "Welcome back!" ya "Account created" bol ke
 - **IMPORTANT:** Abhi ye sirf frontend pe form check karta hai, real backend login/signup nahi karwata — kyunki backend hi nahi bana abhi. Par ab isme ek "fake session" bhi ban jaata hai (neeche point 1.10 mein samjhaungi "Auth Guard" ka concept)
 
@@ -60,7 +60,7 @@ Ye main hub hai, isme:
 - Sabse neeche goals ki progress bars hain (kaunsa goal kitna complete hua)
 - **Page khulte hi thodi der ke liye "skeleton loading" dikhta hai** (grey blocks jo pulse karte hain) — ye isliye taaki jab real backend aayega aur data lene mein 1-2 second lage, tab bhi UI blank na dikhe. Ye pattern (`components/dashboard/dashboard-skeleton.tsx`) baaki pages mein bhi copy kar sakte ho jab unko bhi real API se connect karoge
 
-**Abhi ye saara data FAKE/DUMMY hai** — maine khud se numbers banaye hain taaki design dikh sake. Real data backend se aayega (isko "MOCK data" bolte hain, neeche detail mein samjhaungi).
+**Abhi ye saara data FAKE/DUMMY hai** — maine khud se numbers liye hain taaki design dikh sake. Real data backend se aayega (isko "MOCK data" bolte hain, neeche detail mein samjhaungi).
 
 ### 1.4 Compare Products Page (`/app/compare`)
 - Yahan saare financial products (Savings, FD, RD, Mutual Fund, Stock, Bond, ETF, Gold) cards ke form mein dikhte hain
@@ -109,7 +109,7 @@ Pehle bug tha: mobile/chhote screen pe sidebar hi gayab ho jaata tha aur koi nav
 - Ye desktop sidebar wali hi list use karta hai (`constants/nav-items.ts` se), taaki dono kabhi ek dusre se mismatch na ho
 
 ### 1.11 Login System (Fake/Temporary) — "Auth Guard"
-Chunki abhi real backend nahi hai, maine ek **temporary/fake login system** bana diya hai taaki app real jaisa feel ho:
+Kyunki abhi real backend nahi hai, maine ek **temporary/fake login system** bana diya hai taaki app real jaisa feel ho:
 - Jab tum Login ya Signup form submit karte ho, browser mein ek "session" save ho jaata hai (Zustand library se, jo `localStorage` mein bhi save hota hai — matlab browser band karke wapas khologe toh bhi login yaad rahega)
 - Agar koi bina login kiye seedha `/app` wala URL kholne ki koshish karega, wo automatically `/login` pe bhej diya jaayega
 - Login karne ke baad wapas usi page pe le jaayega jahan jaana chahta tha
@@ -128,12 +128,12 @@ Jab bhi koi action hota hai (goal banana, settings save karna, login/logout), ne
 
 ## 2. Tech Stack — Maine Kya Use Kiya Hai (Aur Wo Hota Kya Hai)
 
-Tum logon ko pata nahi hai maine kya use kiya hai, toh yahan har cheez ko simple bhasha mein samjha rahi hoon:
+isme kya use kiya hai, vo sb yahan har cheez ko simple bhasha mein samjha rahi hoon:
 
 | Cheez | Ye Hota Kya Hai | Maine Kyu Use Kiya |
 |---|---|---|
 | **React** | Ek JavaScript library hai jisse website banate hain. Website ko chhote-chhote "components" (jaise LEGO blocks) mein todkar banate hain — ek button ka component, ek card ka component, phir sabko jod ke poora page banta hai | Ye sabse popular tareeka hai website banane ka, aur reusable hai |
-| **TypeScript** | JavaScript ka hi ek advanced version hai, bas isme "type checking" hoti hai — matlab agar main kisi variable mein number expect kar rahi hoon aur koi text daal de, toh code likhte waqt hi error dikha dega, run karne se pehle hi galti pakad leta hai | Bugs kam hote hain, especially jab team badi ho |
+| **TypeScript** | JavaScript ka hi ek advanced version hai, bas isme "type checking" hoti hai — matlab agar m kisi variable mein number expect kar rahi hoon aur koi text daal de, toh code likhte waqt hi error dikha dega, run karne se pehle hi galti pakad leta hai | Bugs kam hote hain, especially jab team badi ho |
 | **Vite** | Ye ek tool hai jo code ko run karta hai aur "build" (final website files) banata hai. Bahut fast hai | Development fast hoti hai isse |
 | **Tailwind CSS** | Ye styling (colors, spacing, fonts) karne ka tareeka hai. Normal CSS mein alag file mein style likhte hain, Tailwind mein directly HTML/component ke andar hi likh dete hain chhote-chhote "classes" use karke | Fast hai aur poore project mein design consistent rehta hai |
 | **React Router** | Jab tum "Goals" pe click karte ho toh URL `/app/goals` ho jaata hai bina page reload kiye — ye library yahi karti hai, alag-alag pages ke beech switch karna | Multi-page feel deta hai single page app mein |
@@ -164,13 +164,7 @@ npm install
 npm run dev
 ```
 
-Isके baad terminal mein ek link dikhega jaise `http://localhost:5173` — usko browser mein khol lo, project chal jaayega. Jab bhi code mein kuch change karoge, browser khud-ba-khud refresh ho jaayega.
-
-**Production build banane ke liye** (jab final files chahiye deploy karne ke liye):
-```bash
-npm run build
-```
-Ye `dist` naam ka folder banayega jisme final website files hongi.
+Iske baad terminal mein ek link dikhega jaise `http://localhost:5173` — usko browser mein khol lo, project chal jaayega. Jab bhi code mein kuch change karoge, browser khud-ba-khud refresh ho jaayega.
 
 ---
 
