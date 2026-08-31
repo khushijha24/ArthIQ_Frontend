@@ -39,14 +39,16 @@ Poora application ek **single-page app** hai (matlab page reload nahi hota, sab 
 ### 1.1 Landing Page (jab koi pehli baar site kholta hai)
 - Ek marketing type ka homepage hai
 - Upar ek animated graphic hai jisme saare products (savings, FD, stocks, gold, etc.) ek center "AI Engine" se connect hote dikhte hain — ye hamara signature/branding element hai
-- Live stock market ticker (Nifty, Sensex, Gold rate, USD/INR) — abhi ye fake/dummy numbers hain, real API se baad mein aayega
+- Live stock market ticker (Nifty, Sensex, Gold rate, USD/INR) — **ab ye ek marquee ki tarah continuously scroll hota hai** (jaise news channel ke neeche wali breaking news patti), hover karoge toh ruk jaayega taaki padh sako. Abhi ye numbers fake/dummy hain, real API se baad mein aayenge
 - "Get Started" aur "Log in" button hai jo Signup/Login page pe le jaate hain
 - Neeche capabilities section hai (Compare, Plan Goals, Analyze Portfolio, Simulate) aur ek "AI insight example" card
+- Upar nav mein "Capabilities", "AI Engine", "Get Started" links hain — click karne pe **smooth scroll** hoke us section tak le jaate hain (pehle isme bug tha, ek link kaam nahi karta tha, ab fix hai)
 
 ### 1.2 Login Page aur Signup Page
 - Normal email-password wala form hai
 - Form mein validation lagi hui hai (matlab agar koi galat email daalega ya password chota hoga toh error dikhega) — ye **Zod** naam ki library se ho raha hai (isके baare में neeche batayenge)
-- **IMPORTANT:** Abhi ye sirf frontend pe form check karta hai, real mein login/signup nahi karwata — kyunki backend hi nahi bana abhi. Jaise hi form submit hota hai, wo seedha andar wale Dashboard pe le jaata hai (fake/temporary behavior hai, sirf dikhane ke liye)
+- Submit karne pe ek **toast notification** (chhota popup neeche-right corner mein) dikhta hai "Welcome back!" ya "Account created" bol ke
+- **IMPORTANT:** Abhi ye sirf frontend pe form check karta hai, real backend login/signup nahi karwata — kyunki backend hi nahi bana abhi. Par ab isme ek "fake session" bhi ban jaata hai (neeche point 1.10 mein samjhaunga "Auth Guard" ka concept)
 
 ### 1.3 Dashboard (jo andar aane ke baad sabse pehle dikhta hai — `/app`)
 Ye main hub hai, isme:
@@ -56,6 +58,7 @@ Ye main hub hai, isme:
 - Ek pie chart hai jisme dikhta hai paisa kis product mein kitna % laga hai (Mutual Fund, Stock, Gold, etc.)
 - AI Insights ka ek chhota preview list hai (jaise "Aapka equity allocation target se 8% kam hai")
 - Sabse neeche goals ki progress bars hain (kaunsa goal kitna complete hua)
+- **Page khulte hi thodi der ke liye "skeleton loading" dikhta hai** (grey blocks jo pulse karte hain) — ye isliye taaki jab real backend aayega aur data lene mein 1-2 second lage, tab bhi UI blank na dikhe. Ye pattern (`components/dashboard/dashboard-skeleton.tsx`) baaki pages mein bhi copy kar sakte ho jab unko bhi real API se connect karoge
 
 **Abhi ye saara data FAKE/DUMMY hai** — maine khud se numbers banaye hain taaki design dikh sake. Real data backend se aayega (isko "MOCK data" bolte hain, neeche detail mein samjhaunga).
 
@@ -63,14 +66,16 @@ Ye main hub hai, isme:
 - Yahan saare financial products (Savings, FD, RD, Mutual Fund, Stock, Bond, ETF, Gold) cards ke form mein dikhte hain
 - Upar search box hai (naam se dhoondh sakte ho)
 - Category ke hisaab se filter bhi kar sakte ho (sirf FD dikhao, sirf Gold dikhao, etc.)
-- Har card pe "+" button hai — usse click karke 4 products tak select kar sakte ho compare karne ke liye (abhi "Compare" button click karne pe kuch nahi hota, ye backend/logic baad mein add hoga)
+- Har card pe "+" button hai — usse click karke 4 products tak select kar sakte ho compare karne ke liye
+- **"Compare Selected" button ab kaam karta hai** — click karo toh ek popup khulta hai jisme selected products ek dusre ke bagal mein table format mein dikhte hain (Issuer, Return, Risk, Min Investment, Lock-in, Liquidity — sab ek saath compare ho jaata hai)
 
 ### 1.5 Goal Planner (`/app/goals`) — Poori Tarah Kaam Karta Hai
 Ye ek real feature hai jo abhi bhi kaam karta hai (bina backend ke bhi):
 - "New Goal" button pe click karo toh ek form khulta hai — Goal ka naam, target amount, kitna already bacha hai, target date, expected return %, priority (high/medium/low)
 - Jaise hi form bharte ho, **turant neeche dikh jaata hai ki har mahine kitna paisa bachaana padega goal complete karne ke liye** — ye calculation maine khud likha hai (SIP formula use karke — same formula jo mutual fund calculators use karte hain)
-- Goal create karne ke baad ek card ban jaata hai jisme progress bar dikhta hai
+- Goal create karne ke baad ek card ban jaata hai jisme progress bar dikhta hai, aur ek "goal create ho gaya" toast bhi dikhta hai
 - Card pe click karo toh ek popup khulta hai jisme graph dikhta hai — ki agar isi tarah paisa dalte rahe toh future mein value kaise badhegi, aur target tak pahunchoge ya nahi
+- Delete karne pe bhi confirmation toast aata hai
 
 ### 1.6 Portfolio Analyzer (`/app/portfolio`)
 - Poora holdings table hai — sab kuch column-wise sort kar sakte ho (naam se, invested amount se, profit/loss se, allocation % se)
@@ -90,11 +95,34 @@ Ye ek real feature hai jo abhi bhi kaam karta hai (bina backend ke bhi):
 
 ### 1.9 Settings (`/app/settings`)
 5 tabs hain:
-- **Profile** — naam, email, phone, PAN number daalne ka form
+- **Profile** — naam, email, phone, PAN number daalne ka form. "Save changes" pe toast dikhta hai
 - **Risk Profile** — 5 sawaalon ka ek quiz hai (jaise "agar market 20% gir jaye toh tum kya karoge?"). Jaise-jaise answer select karte ho, side mein ek circular gauge live update hota hai jisme risk score dikhta hai (Low/Moderate/High)
 - **Linked Accounts** — bank/demat accounts connect karne ka UI (abhi sirf dikhava hai, real connection nahi hai)
 - **Notifications** — on/off toggle switches (kis cheez ka notification chahiye)
 - **Security** — password change karne ka form, 2FA (abhi UI only hai)
+
+### 1.10 Mobile Navigation — Phone Pe Poora Chalta Hai
+Pehle bug tha: mobile/chhote screen pe sidebar hi gayab ho jaata tha aur koi navigation hi nahi tha — user phone pe login karke andar toh aa jaata tha but kahin ja hi nahi sakta tha. Ab fix hai:
+- Top-left mein hamburger icon (☰) hai jo sirf mobile/tablet pe dikhta hai
+- Click karne pe left se ek drawer slide hoke aata hai, usme wahi saare nav options hain jo desktop sidebar mein hain
+- Kisi bhi option pe click karte hi drawer apne aap band ho jaata hai
+- Ye desktop sidebar wali hi list use karta hai (`constants/nav-items.ts` se), taaki dono kabhi ek dusre se mismatch na ho
+
+### 1.11 Login System (Fake/Temporary) — "Auth Guard"
+Chunki abhi real backend nahi hai, maine ek **temporary/fake login system** bana diya hai taaki app real jaisa feel ho:
+- Jab tum Login ya Signup form submit karte ho, browser mein ek "session" save ho jaata hai (Zustand library se, jo `localStorage` mein bhi save hota hai — matlab browser band karke wapas khologe toh bhi login yaad rahega)
+- Agar koi bina login kiye seedha `/app` wala URL kholne ki koshish karega, wo automatically `/login` pe bhej diya jaayega
+- Login karne ke baad wapas usi page pe le jaayega jahan jaana chahta tha
+- Topbar ke profile icon pe click karoge toh dropdown khulega jisme "Log out" ka option hai
+
+**Backend team ke liye zaroori baat:** Jab real login API ban jaaye, `src/store/auth-store.ts` file mein sirf itna change karna hai — fake `login()` function ki jagah real `/api/auth/login` API call daalni hai jo JWT token de. Baaki poora "agar login nahi hai toh redirect karo" wala logic already kaam kar raha hai, usko touch karne ki zaroorat nahi.
+
+### 1.12 Toast Notifications — Chhote Popup Messages
+Jab bhi koi action hota hai (goal banana, settings save karna, login/logout), neeche-right corner mein ek chhota sa message popup hota hai 2-3 second ke liye — isse user ko pata chalta hai ki uska action successfully ho gaya. Isko **"toast"** bolte hain (ye ek common UI pattern hai, `sonner` library se bana hai).
+
+### 1.13 Chhoti-Chhoti Polish Cheezein
+- Jab bhi ek page se dusre page pe jaate ho andar wale app mein, ek halka sa fade/slide animation hota hai — thoda professional feel deta hai
+- Product Compare page mein agar 4 se zyada products select karne ki koshish karo, toh toast message aata hai "aap 4 tak hi compare kar sakte ho"
 
 ---
 
@@ -112,8 +140,9 @@ Tum logon ko pata nahi hai maine kya use kiya hai, toh yahan har cheez ko simple
 | **React Hook Form + Zod** | Form banane aur usko validate karne (check karna ki sahi data bhara hai ya nahi) ke liye. Zod batata hai "email sahi format mein hai ya nahi", "password 8 letters se chhota toh nahi" | Login/Signup/Goal forms isi se bane hain |
 | **Recharts** | Graph/chart banane ki library — line chart, bar chart, pie chart, area chart sab isi se bane hain | Dashboard, Portfolio, Simulator ke saare graphs isi se hain |
 | **Lucide Icons** | Chhote-chhote icons (jaise wallet icon, bell icon) — isi se aaye hain | UI ko clean aur professional dikhane ke liye |
-| **Radix UI** | Ye "invisible" components deta hai jaise Dialog (popup), Dropdown, Slider, Tabs — inka structure/behavior ye deta hai (jaise keyboard se close hona, accessibility) aur maine upar se apna design/colors laga diye | Popup forms, tabs, sliders isi se bane hain (Goal form, Settings tabs, Simulator sliders) |
-| **Zustand** | Ye "state management" library hai — matlab agar kisi data ko multiple pages mein use karna ho (jaise "user login hai ya nahi") toh isse store kar sakte hain. **Abhi install hai but use nahi ho raha**, backend aane ke baad login state isi se manage hoga | Future mein use hoga |
+| **Radix UI** | Ye "invisible" components deta hai jaise Dialog (popup), Dropdown, Slider, Tabs — inka structure/behavior ye deta hai (jaise keyboard se close hona, accessibility) aur maine upar se apna design/colors laga diye | Popup forms, tabs, sliders, profile dropdown menu, mobile nav drawer isi se bane hain |
+| **Zustand** | "State management" library hai — matlab agar kisi data ko multiple pages mein use karna ho (jaise "user login hai ya nahi") toh isse store kar sakte hain. **Ab use ho raha hai** — fake login/logout session isi se manage ho raha hai (`src/store/auth-store.ts`) | Login state, aur future mein aur bhi shared data isi se manage hoga |
+| **sonner** | Toast notifications (chhote popup messages jaise "Goal created") dikhane ki library | Jab bhi koi action successful hota hai, feedback dene ke liye |
 | **Axios** | Backend se data mangwane (API call karne) ke liye library hai. **Abhi install hai but use nahi ho raha** kyunki backend hi nahi bana. Jaise hi backend ban jaayega, isी se connect karenge | Backend ke saath baat karne ke liye |
 
 **Simple shabdon mein:** Maine React + TypeScript se poora UI banaya, Tailwind se usko sundar banaya, Recharts se graphs banaye, aur Radix se popups/forms/tabs banaye. Sab kuch abhi "dummy data" pe chal raha hai kyunki backend nahi bana hai.
@@ -267,15 +296,16 @@ arthiq-frontend/
 │   ├── index.css              👉 Sare colors, fonts (design system) yahan define hain
 │   │
 │   ├── components/
-│   │   ├── ui/                👉 Chhote reusable pieces — Button, Card, Input, Dialog(popup), Select(dropdown), Tabs, Slider
-│   │   ├── layout/             👉 Sidebar aur Topbar (jo har andar wale page pe dikhta hai)
+│   │   ├── ui/                👉 Chhote reusable pieces — Button, Card, Input, Dialog(popup), Select(dropdown), Tabs, Slider, DropdownMenu, Skeleton
+│   │   ├── layout/             👉 Sidebar, Topbar, MobileNav (hamburger drawer), ProtectedRoute (login check) — jo har andar wale page pe dikhta hai
 │   │   ├── auth/                👉 Login/Signup ka common design
-│   │   ├── dashboard/            👉 Dashboard ke chhote pieces
+│   │   ├── dashboard/            👉 Dashboard ke chhote pieces (stat card, skeleton loader)
 │   │   ├── goals/                 👉 Goal Planner ke pieces (form, card, popup)
 │   │   ├── portfolio/              👉 Portfolio Analyzer ke pieces (table, suggestions)
 │   │   ├── simulator/               👉 Simulator ke sliders wala panel
 │   │   ├── settings/                 👉 Risk quiz wala component
-│   │   └── shared/                    👉 Logo, animated graphics, loading spinner — jo kahin bhi use ho sakte hain
+│   │   ├── compare/                   👉 Compare Selected products ka popup table
+│   │   └── shared/                     👉 Logo, animated graphics, loading spinner, marquee ticker — jo kahin bhi use ho sakte hain
 │   │
 │   ├── pages/                  👉 Har ek full page yahan hai (landing.tsx, dashboard.tsx, goals.tsx, etc.) — jitne bhi URL hain sab yahan
 │   │
@@ -284,14 +314,17 @@ arthiq-frontend/
 │   │
 │   ├── constants/
 │   │   ├── mock-data.ts          👉 SAARA FAKE/DUMMY DATA yahan hai — jab backend ban jaaye, isko replace karna hai
-│   │   └── category-meta.ts       👉 Har product category (Savings/FD/etc.) ka color aur icon
+│   │   ├── category-meta.ts       👉 Har product category (Savings/FD/etc.) ka color aur icon
+│   │   └── nav-items.ts            👉 Navigation list — sidebar aur mobile drawer dono yahi list use karte hain
+│   │
+│   ├── store/
+│   │   └── auth-store.ts          👉 Fake login/logout session yahan manage hota hai (Zustand). Backend aane pe yahi file update karni hai
 │   │
 │   ├── lib/
 │   │   ├── utils.ts                👉 Chhote helper functions — jaise ₹ format karna
 │   │   └── finance-calc.ts          👉 SIP calculator, return calculator jaisa financial maths yahan hai
 │   │
 │   ├── services/                    👉 ABHI KHALI HAI — yahan backend se baat karne wala code aayega (Axios wala)
-│   ├── store/                        👉 ABHI KHALI HAI — yahan login state waghera store hoga (Zustand)
 │   └── hooks/                         👉 ABHI KHALI HAI — koi common reusable logic yahan aa sakta hai
 │
 ├── README.md                  👉 Yahi file jo tum abhi padh rahe ho
@@ -444,4 +477,4 @@ Jab tum decide kar lo kis tareeke se karna hai, mujhe bata dena, main us hisaab 
 
 ## 10. Ek Line Mein Summary (TL;DR)
 
-Maine poora UI/UX bana diya hai — 10 pages, sab design ke sath, kuch pages (Goals, Simulator) mein toh real calculation bhi lagi hui hai (bina backend ke bhi kaam karta hai). Abhi sab **fake/dummy data** pe chal raha hai. Backend team ko `/api/*` routes banane hain jo `src/types/finance.ts` jaisa data bhejein. ML team ko AI Insights aur risk scoring ka real logic banana hai. Jaise hi APIs ready hongi, main `src/constants/mock-data.ts` ka fake data hata ke real Axios calls laga dunga — poora app tab live ho jaayega.
+Maine poora UI/UX bana diya hai — 10 pages, sab design ke sath, mobile pe bhi poori tarah kaam karta hai (hamburger nav), fake login/logout system bhi hai (Zustand se), har action pe toast feedback milta hai. Kuch pages (Goals, Simulator) mein toh real calculation bhi lagi hui hai (bina backend ke bhi kaam karta hai). Abhi sab **fake/dummy data** pe chal raha hai. Backend team ko `/api/*` routes banane hain jo `src/types/finance.ts` jaisa data bhejein. ML team ko AI Insights aur risk scoring ka real logic banana hai. Jaise hi APIs ready hongi, main `src/constants/mock-data.ts` ka fake data hata ke real Axios calls laga dunga, aur `src/store/auth-store.ts` ka fake login real JWT se replace kar dunga — poora app tab live ho jaayega.

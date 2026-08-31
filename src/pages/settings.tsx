@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Bell, Shield, User, SlidersHorizontal, Link2 } from 'lucide-react'
+import { toast } from 'sonner'
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card'
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs'
 import { Input } from '@/components/ui/input'
@@ -79,7 +80,7 @@ export function SettingsPage() {
               </div>
             </div>
             <div className="pt-2">
-              <Button>Save changes</Button>
+              <Button onClick={() => toast.success('Profile updated')}>Save changes</Button>
             </div>
           </CardContent>
         </Card>
@@ -189,7 +190,7 @@ export function SettingsPage() {
               <Badge variant="neutral">Not enabled</Badge>
             </div>
             <div className="pt-2">
-              <Button>Update password</Button>
+              <Button onClick={() => toast.success('Password updated')}>Update password</Button>
             </div>
           </CardContent>
         </Card>

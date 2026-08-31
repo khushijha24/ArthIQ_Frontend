@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { Wallet, TrendingUp, Percent, ArrowUpRight, Sparkles, ChevronRight, Banknote } from 'lucide-react'
 import {
   AreaChart,
@@ -15,6 +16,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { StatCard } from '@/components/dashboard/stat-card'
+import { DashboardSkeleton } from '@/components/dashboard/dashboard-skeleton'
 import { SignalRing } from '@/components/shared/signal-ring'
 import { CATEGORY_META } from '@/constants/category-meta'
 import { formatCurrency, formatPercent, cn } from '@/lib/utils'
@@ -30,6 +32,18 @@ import {
 
 export function DashboardPage() {
   const s = MOCK_PORTFOLIO_SUMMARY
+
+  // MOCK: this simulated delay stands in for the real network latency of
+  // GET /api/portfolio/summary etc. Once real API calls replace the MOCK_*
+  // constants, swap this for actual loading/error state from that request —
+  // this skeleton pattern is the one to replicate on other pages.
+  const [loading, setLoading] = useState(true)
+  useEffect(() => {
+    const t = setTimeout(() => setLoading(false), 550)
+    return () => clearTimeout(t)
+  }, [])
+
+  if (loading) return <DashboardSkeleton />
 
   return (
     <div className="space-y-6">

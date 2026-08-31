@@ -3,10 +3,12 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { Link, useNavigate } from 'react-router-dom'
 import { User, Mail, Lock, ArrowRight } from 'lucide-react'
+import { toast } from 'sonner'
 import { AuthLayout } from '@/components/auth/auth-layout'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Button } from '@/components/ui/button'
+import { useAuthStore } from '@/store/auth-store'
 
 const signupSchema = z
   .object({
@@ -24,6 +26,7 @@ type SignupForm = z.infer<typeof signupSchema>
 
 export function SignupPage() {
   const navigate = useNavigate()
+  const login = useAuthStore((s) => s.login)
   const {
     register,
     handleSubmit,
@@ -34,8 +37,9 @@ export function SignupPage() {
   // See README.md "Contract for Backend / ML Team" for the expected payload.
   const onSubmit = async (data: SignupForm) => {
     await new Promise((r) => setTimeout(r, 600))
-    console.log('signup payload ->', data)
-    navigate('/app')
+    login({ name: data.fullName, email: data.email })
+    toast.success('Account created — welcome to ArthIQ!')
+    navigate('/app', { replace: true })
   }
 
   return (

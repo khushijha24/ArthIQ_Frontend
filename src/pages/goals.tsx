@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Target, Wallet, TrendingUp } from 'lucide-react'
+import { toast } from 'sonner'
 import { Card, CardContent } from '@/components/ui/card'
 import { GoalFormDialog } from '@/components/goals/goal-form-dialog'
 import { GoalCard } from '@/components/goals/goal-card'
@@ -28,11 +29,14 @@ export function GoalsPage() {
   }
 
   const deleteGoal = (id: string) => {
+    const goal = goals.find((g) => g.id === id)
     setGoals((prev) => prev.filter((g) => g.id !== id))
+    if (goal) toast(`"${goal.name}" removed`)
   }
 
   const addGoal = (goal: Goal) => {
     setGoals((prev) => [goal, ...prev])
+    toast.success(`"${goal.name}" goal created`)
   }
 
   return (

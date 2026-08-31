@@ -1,8 +1,10 @@
 import { lazy, Suspense } from 'react'
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
-import { AppLayout } from '@/components/layout/app-layout'
+import { Toaster } from 'sonner'
+import { ProtectedRoute } from '@/components/layout/protected-route'
 import { PageLoader } from '@/components/shared/page-loader'
 
+const AppLayout = lazy(() => import('@/components/layout/app-layout').then((m) => ({ default: m.AppLayout })))
 const LandingPage = lazy(() => import('@/pages/landing').then((m) => ({ default: m.LandingPage })))
 const LoginPage = lazy(() => import('@/pages/login').then((m) => ({ default: m.LoginPage })))
 const SignupPage = lazy(() => import('@/pages/signup').then((m) => ({ default: m.SignupPage })))
@@ -27,22 +29,43 @@ const router = createBrowserRouter([
   { path: '/signup', element: withSuspense(<SignupPage />) },
   {
     path: '/app',
-    element: <AppLayout />,
+    element: <ProtectedRoute />,
     children: [
-      { index: true, element: withSuspense(<DashboardPage />), handle: { title: 'Dashboard', subtitle: 'Your complete financial picture' } },
-      { path: 'compare', element: withSuspense(<ComparePage />), handle: { title: 'Compare Products', subtitle: 'Savings, deposits, funds, stocks, bonds, ETFs & gold' } },
-      { path: 'goals', element: withSuspense(<GoalsPage />), handle: { title: 'Goal Planner', subtitle: 'Plan and track named financial goals' } },
-      { path: 'portfolio', element: withSuspense(<PortfolioAnalyzerPage />), handle: { title: 'Portfolio Analyzer', subtitle: 'Deep analysis of your holdings' } },
-      { path: 'simulator', element: withSuspense(<SimulatorPage />), handle: { title: 'Scenario Simulator', subtitle: 'Model what-if outcomes' } },
-      { path: 'insights', element: withSuspense(<InsightsPage />), handle: { title: 'AI Insights', subtitle: 'Explainable, personalized recommendations' } },
-      { path: 'settings', element: withSuspense(<SettingsPage />), handle: { title: 'Settings', subtitle: 'Profile, risk & preferences' } },
+      {
+        element: withSuspense(<AppLayout />),
+        children: [
+          { index: true, element: withSuspense(<DashboardPage />), handle: { title: 'Dashboard', subtitle: 'Your complete financial picture' } },
+          { path: 'compare', element: withSuspense(<ComparePage />), handle: { title: 'Compare Products', subtitle: 'Savings, deposits, funds, stocks, bonds, ETFs & gold' } },
+          { path: 'goals', element: withSuspense(<GoalsPage />), handle: { title: 'Goal Planner', subtitle: 'Plan and track named financial goals' } },
+          { path: 'portfolio', element: withSuspense(<PortfolioAnalyzerPage />), handle: { title: 'Portfolio Analyzer', subtitle: 'Deep analysis of your holdings' } },
+          { path: 'simulator', element: withSuspense(<SimulatorPage />), handle: { title: 'Scenario Simulator', subtitle: 'Model what-if outcomes' } },
+          { path: 'insights', element: withSuspense(<InsightsPage />), handle: { title: 'AI Insights', subtitle: 'Explainable, personalized recommendations' } },
+          { path: 'settings', element: withSuspense(<SettingsPage />), handle: { title: 'Settings', subtitle: 'Profile, risk & preferences' } },
+        ],
+      },
     ],
   },
   { path: '*', element: withSuspense(<NotFoundPage />) },
 ])
 
 function App() {
-  return <RouterProvider router={router} />
+  return (
+    <>
+      <RouterProvider router={router} />
+      <Toaster
+        theme="dark"
+        position="bottom-right"
+        toastOptions={{
+          style: {
+            background: 'var(--color-surface-raised)',
+            border: '1px solid var(--color-border)',
+            color: 'var(--color-ink)',
+            fontSize: '13px',
+          },
+        }}
+      />
+    </>
+  )
 }
 
 export default App

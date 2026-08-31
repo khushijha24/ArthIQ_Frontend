@@ -1,9 +1,11 @@
 import { useMemo, useState } from 'react'
 import { Search, ArrowUpDown, Plus, Check } from 'lucide-react'
+import { toast } from 'sonner'
 import { Card, CardContent } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import { CompareProductsDialog } from '@/components/compare/compare-products-dialog'
 import { CATEGORY_META } from '@/constants/category-meta'
 import { MOCK_PRODUCTS } from '@/constants/mock-data'
 import { formatCurrency, cn } from '@/lib/utils'
@@ -31,6 +33,7 @@ export function ComparePage() {
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState<ProductCategory | 'all'>('all')
   const [selected, setSelected] = useState<string[]>([])
+  const [compareOpen, setCompareOpen] = useState(false)
 
   const filtered = useMemo(() => {
     return MOCK_PRODUCTS.filter((p) => {
@@ -44,10 +47,17 @@ export function ComparePage() {
   }, [query, category])
 
   const toggleSelected = (id: string) => {
-    setSelected((prev) =>
-      prev.includes(id) ? prev.filter((x) => x !== id) : prev.length < 4 ? [...prev, id] : prev
-    )
+    setSelected((prev) => {
+      if (prev.includes(id)) return prev.filter((x) => x !== id)
+      if (prev.length >= 4) {
+        toast('You can compare up to 4 products at a time')
+        return prev
+      }
+      return [...prev, id]
+    })
   }
+
+  const selectedProducts = MOCK_PRODUCTS.filter((p) => selected.includes(p.id))
 
   return (
     <div className="space-y-5">
@@ -85,7 +95,7 @@ export function ComparePage() {
           <p className="text-xs text-intel">
             {selected.length} product{selected.length > 1 ? 's' : ''} selected for comparison
           </p>
-          <Button variant="intel" size="sm">
+          <Button variant="intel" size="sm" onClick={() => setCompareOpen(true)}>
             Compare selected <ArrowUpDown size={13} />
           </Button>
         </div>
@@ -184,6 +194,13 @@ export function ComparePage() {
           No products match your search. Try a different term or category.
         </div>
       )}
+
+      <CompareProductsDialog
+        products={selectedProducts}
+        open={compareOpen}
+        onOpenChange={setCompareOpen}
+        onRemove={(id) => setSelected((prev) => prev.filter((x) => x !== id))}
+      />
     </div>
   )
 }

@@ -13,6 +13,7 @@ import { Badge } from '@/components/ui/badge'
 import { Card, CardContent } from '@/components/ui/card'
 import { Logo } from '@/components/shared/logo'
 import { PulseDivider } from '@/components/shared/pulse-divider'
+import { Marquee } from '@/components/shared/marquee'
 import { ProductConstellation } from '@/components/shared/product-constellation'
 
 const CAPABILITIES = [
@@ -72,16 +73,16 @@ export function LandingPage() {
       </header>
 
       {/* Ticker strip */}
-      <div className="border-b border-border-soft bg-surface/40 overflow-hidden">
-        <div className="mx-auto flex max-w-7xl items-center gap-8 px-6 py-2 text-xs font-mono overflow-x-auto no-scrollbar">
+      <div className="border-b border-border-soft bg-surface/40">
+        <Marquee durationSeconds={26} className="max-w-full py-2">
           {TICKER.map((t) => (
-            <div key={t.label} className="flex items-center gap-2 shrink-0">
+            <div key={t.label} className="flex items-center gap-2 shrink-0 px-4 text-xs font-mono">
               <span className="text-ink-faint">{t.label}</span>
               <span className="text-ink">{t.value}</span>
               <span className={t.up ? 'text-signal' : 'text-alert'}>{t.delta}</span>
             </div>
           ))}
-        </div>
+        </Marquee>
       </div>
 
       {/* Hero */}

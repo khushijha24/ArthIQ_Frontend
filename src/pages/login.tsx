@@ -1,12 +1,14 @@
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useLocation } from 'react-router-dom'
 import { Mail, Lock, ArrowRight } from 'lucide-react'
+import { toast } from 'sonner'
 import { AuthLayout } from '@/components/auth/auth-layout'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Button } from '@/components/ui/button'
+import { useAuthStore } from '@/store/auth-store'
 
 const loginSchema = z.object({
   email: z.string().min(1, 'Email is required').email('Enter a valid email address'),
@@ -17,6 +19,8 @@ type LoginForm = z.infer<typeof loginSchema>
 
 export function LoginPage() {
   const navigate = useNavigate()
+  const location = useLocation()
+  const login = useAuthStore((s) => s.login)
   const {
     register,
     handleSubmit,
@@ -27,8 +31,10 @@ export function LoginPage() {
   // See README.md "Contract for Backend / ML Team" for the expected payload.
   const onSubmit = async (data: LoginForm) => {
     await new Promise((r) => setTimeout(r, 600))
-    console.log('login payload ->', data)
-    navigate('/app')
+    login({ name: data.email.split('@')[0], email: data.email })
+    toast.success('Welcome back!')
+    const redirectTo = (location.state as { from?: string } | null)?.from ?? '/app'
+    navigate(redirectTo, { replace: true })
   }
 
   return (
