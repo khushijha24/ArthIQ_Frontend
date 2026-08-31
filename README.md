@@ -48,7 +48,7 @@ Poora application ek **single-page app** hai (matlab page reload nahi hota, sab 
 - Normal email-password wala form hai
 - Form mein validation lagi hui hai (matlab agar koi galat email daalega ya password chota hoga toh error dikhega) — ye **Zod** naam ki library se ho raha hai (isके baare में neeche batayenge)
 - Submit karne pe ek **toast notification** (chhota popup neeche-right corner mein) dikhta hai "Welcome back!" ya "Account created" bol ke
-- **IMPORTANT:** Abhi ye sirf frontend pe form check karta hai, real backend login/signup nahi karwata — kyunki backend hi nahi bana abhi. Par ab isme ek "fake session" bhi ban jaata hai (neeche point 1.10 mein samjhaunga "Auth Guard" ka concept)
+- **IMPORTANT:** Abhi ye sirf frontend pe form check karta hai, real backend login/signup nahi karwata — kyunki backend hi nahi bana abhi. Par ab isme ek "fake session" bhi ban jaata hai (neeche point 1.10 mein samjhaungi "Auth Guard" ka concept)
 
 ### 1.3 Dashboard (jo andar aane ke baad sabse pehle dikhta hai — `/app`)
 Ye main hub hai, isme:
@@ -60,7 +60,7 @@ Ye main hub hai, isme:
 - Sabse neeche goals ki progress bars hain (kaunsa goal kitna complete hua)
 - **Page khulte hi thodi der ke liye "skeleton loading" dikhta hai** (grey blocks jo pulse karte hain) — ye isliye taaki jab real backend aayega aur data lene mein 1-2 second lage, tab bhi UI blank na dikhe. Ye pattern (`components/dashboard/dashboard-skeleton.tsx`) baaki pages mein bhi copy kar sakte ho jab unko bhi real API se connect karoge
 
-**Abhi ye saara data FAKE/DUMMY hai** — maine khud se numbers banaye hain taaki design dikh sake. Real data backend se aayega (isko "MOCK data" bolte hain, neeche detail mein samjhaunga).
+**Abhi ye saara data FAKE/DUMMY hai** — maine khud se numbers banaye hain taaki design dikh sake. Real data backend se aayega (isko "MOCK data" bolte hain, neeche detail mein samjhaungi).
 
 ### 1.4 Compare Products Page (`/app/compare`)
 - Yahan saare financial products (Savings, FD, RD, Mutual Fund, Stock, Bond, ETF, Gold) cards ke form mein dikhte hain
@@ -128,12 +128,12 @@ Jab bhi koi action hota hai (goal banana, settings save karna, login/logout), ne
 
 ## 2. Tech Stack — Maine Kya Use Kiya Hai (Aur Wo Hota Kya Hai)
 
-Tum logon ko pata nahi hai maine kya use kiya hai, toh yahan har cheez ko simple bhasha mein samjha raha hoon:
+Tum logon ko pata nahi hai maine kya use kiya hai, toh yahan har cheez ko simple bhasha mein samjha rahi hoon:
 
 | Cheez | Ye Hota Kya Hai | Maine Kyu Use Kiya |
 |---|---|---|
 | **React** | Ek JavaScript library hai jisse website banate hain. Website ko chhote-chhote "components" (jaise LEGO blocks) mein todkar banate hain — ek button ka component, ek card ka component, phir sabko jod ke poora page banta hai | Ye sabse popular tareeka hai website banane ka, aur reusable hai |
-| **TypeScript** | JavaScript ka hi ek advanced version hai, bas isme "type checking" hoti hai — matlab agar main kisi variable mein number expect kar raha hoon aur koi text daal de, toh code likhte waqt hi error dikha dega, run karne se pehle hi galti pakad leta hai | Bugs kam hote hain, especially jab team badi ho |
+| **TypeScript** | JavaScript ka hi ek advanced version hai, bas isme "type checking" hoti hai — matlab agar main kisi variable mein number expect kar rahi hoon aur koi text daal de, toh code likhte waqt hi error dikha dega, run karne se pehle hi galti pakad leta hai | Bugs kam hote hain, especially jab team badi ho |
 | **Vite** | Ye ek tool hai jo code ko run karta hai aur "build" (final website files) banata hai. Bahut fast hai | Development fast hoti hai isse |
 | **Tailwind CSS** | Ye styling (colors, spacing, fonts) karne ka tareeka hai. Normal CSS mein alag file mein style likhte hain, Tailwind mein directly HTML/component ke andar hi likh dete hain chhote-chhote "classes" use karke | Fast hai aur poore project mein design consistent rehta hai |
 | **React Router** | Jab tum "Goals" pe click karte ho toh URL `/app/goals` ho jaata hai bina page reload kiye — ye library yahi karti hai, alag-alag pages ke beech switch karna | Multi-page feel deta hai single page app mein |
@@ -176,7 +176,7 @@ Ye `dist` naam ka folder banayega jisme final website files hongi.
 
 ## 4. GitHub Kya Hai Aur Hum Isse Kaise Kaam Karenge (Team Collaboration)
 
-Ye project GitHub pe daala jaayega taaki sab log (backend, ML, BI) usi code pe kaam kar sakein aur apna-apna kaam add kar sakein. Bahut logon ne pehle GitHub use nahi kiya hoga, isliye bilkul shuru se samjhata hoon.
+Ye project GitHub pe daala jaayega taaki sab log (backend, ML, BI) usi code pe kaam kar sakein aur apna-apna kaam add kar sakein. Bahut logon ne pehle GitHub use nahi kiya hoga, isliye bilkul shuru se samjhati hoon.
 
 ### 4.1 GitHub hota kya hai — 2 line mein
 
@@ -197,7 +197,7 @@ Ek GitHub account bhi bana lo (agar nahi hai) — [github.com](https://github.co
 
 ### 4.3 Repository (Repo) Kya Hoti Hai
 
-Repo matlab ek project ka poora folder jo GitHub pe store hota hai. Maine ye `arthiq-frontend` folder GitHub pe daal diya hai (ya daalne wala hoon) — us repo ka link tumhe group mein milega.
+Repo matlab ek project ka poora folder jo GitHub pe store hota hai. Maine ye `arthiq-frontend` folder GitHub pe daal diya hai (ya daalne wali hoon) — us repo ka link tumhe group mein milega.
 
 ### 4.4 Sabse Pehla Kaam — Repo Ko Apne Laptop Mein "Clone" Karna
 
@@ -310,7 +310,7 @@ arthiq-frontend/
 │   ├── pages/                  👉 Har ek full page yahan hai (landing.tsx, dashboard.tsx, goals.tsx, etc.) — jitne bhi URL hain sab yahan
 │   │
 │   ├── types/
-│   │   └── finance.ts           👉 SABSE IMPORTANT FILE backend/ML team ke liye — isme likha hai data kis "shape" mein aana chahiye (neeche detail mein samjhaunga)
+│   │   └── finance.ts           👉 SABSE IMPORTANT FILE backend/ML team ke liye — isme likha hai data kis "shape" mein aana chahiye (neeche detail mein samjhaungi)
 │   │
 │   ├── constants/
 │   │   ├── mock-data.ts          👉 SAARA FAKE/DUMMY DATA yahan hai — jab backend ban jaaye, isko replace karna hai
@@ -400,7 +400,7 @@ interface FinancialProduct {
 
 Iska matlab: jab tum `/api/products` API banaoge, uska response bilkul isi tarah ke fields ke saath aana chahiye — `id`, `name`, `issuer` wagera. Agar field ka naam alag rakha (jaise `productName` ki jagah `name`), toh mere frontend mein error aayega, kyunki maine `name` field expect kar rakha hai.
 
-**Ye saari APIs banani hain (recommend kar raha hoon, tum log discuss karke finalize kar sakte ho):**
+**Ye saari APIs banani hain (recommend kar rahi hoon, tum log discuss karke finalize kar sakte ho):**
 
 | API | Method | Kis liye |
 |---|---|---|
@@ -420,13 +420,13 @@ Iska matlab: jab tum `/api/products` API banaoge, uska response bilkul isi tarah
 4. Backend har request pe token check karega ki valid hai ya nahi
 
 **Frontend mein ye connect kaise hoga (jab tum ready ho):**
-Maine ek jagah bana rakhi hai `src/services/` — abhi khali hai. Wahan is tarah ka file banaunga:
+Maine ek jagah bana rakhi hai `src/services/` — abhi khali hai. Wahan is tarah ka file banaungi:
 ```ts
 // src/services/api.ts
 import axios from 'axios'
 export const api = axios.create({ baseURL: import.meta.env.VITE_API_BASE_URL })
 ```
-Bas mujhe apna backend ka URL de dena (jaise `http://localhost:8000` ya jo bhi deploy karoge), main isko `.env` file mein daal dunga aur saara `MOCK_*` data hata ke real API call laga dunga.
+Bas mujhe apna backend ka URL de dena (jaise `http://localhost:8000` ya jo bhi deploy karoge), main isko `.env` file mein daal dungi aur saara `MOCK_*` data hata ke real API call laga dungi.
 
 ### 7.2 AI/ML Team (Python + FastAPI) Ke Liye
 
@@ -462,7 +462,7 @@ Abhi frontend mein Power BI ka koi direct integration nahi hai. Do tareeke ho sa
 1. **Power BI ka dashboard embed karna** — ek naya route bana denge jaise `/app/analytics` jisme Power BI ka iframe/embed code daal denge
 2. **Ya phir** tum log SQL se data ready karke pre-calculated JSON bana do (jaise portfolio summary), aur wo hamare `/api/portfolio/summary` jaisi API se hi frontend tak aa jaaye — is case mein frontend already ready hai charts dikhane ke liye (Recharts se)
 
-Jab tum decide kar lo kis tareeke se karna hai, mujhe bata dena, main us hisaab se route/component bana dunga.
+Jab tum decide kar lo kis tareeke se karna hai, mujhe bata dena, main us hisaab se route/component bana dungi.
 
 ---
 
@@ -471,10 +471,10 @@ Jab tum decide kar lo kis tareeke se karna hai, mujhe bata dena, main us hisaab 
 - **Naam kahin mat likhna:** README ya code mein kisi bhi team member ka personal naam nahit hona chahiye — professional/generic rakha hai jaan-boojh kar
 - **`src/types/finance.ts` ko sabse pehle padhna** — ye file backend/ML dono ke liye "contract" hai. Agar field ka naam ya type change karna ho, pehle group mein baat karo, kyunki frontend usi structure pe depend karta hai
 - **`MOCK:` word dhoondo** — VS Code mein `Ctrl+Shift+F` (ya Mac pe `Cmd+Shift+F`) daba ke "MOCK:" search karo, har jagah dikh jaayega kahan-kahan real API lagani hai
-- Koi bhi doubt ho, seedha frontend wale se poochna — file kaunsi hai, kya matlab hai, sab bata dunga
+- Koi bhi doubt ho, seedha frontend wale se poochna — file kaunsi hai, kya matlab hai, sab bata dungi
 
 ---
 
 ## 10. Ek Line Mein Summary (TL;DR)
 
-Maine poora UI/UX bana diya hai — 10 pages, sab design ke sath, mobile pe bhi poori tarah kaam karta hai (hamburger nav), fake login/logout system bhi hai (Zustand se), har action pe toast feedback milta hai. Kuch pages (Goals, Simulator) mein toh real calculation bhi lagi hui hai (bina backend ke bhi kaam karta hai). Abhi sab **fake/dummy data** pe chal raha hai. Backend team ko `/api/*` routes banane hain jo `src/types/finance.ts` jaisa data bhejein. ML team ko AI Insights aur risk scoring ka real logic banana hai. Jaise hi APIs ready hongi, main `src/constants/mock-data.ts` ka fake data hata ke real Axios calls laga dunga, aur `src/store/auth-store.ts` ka fake login real JWT se replace kar dunga — poora app tab live ho jaayega.
+Maine poora UI/UX bana diya hai — 10 pages, sab design ke sath, mobile pe bhi poori tarah kaam karta hai (hamburger nav), fake login/logout system bhi hai (Zustand se), har action pe toast feedback milta hai. Kuch pages (Goals, Simulator) mein toh real calculation bhi lagi hui hai (bina backend ke bhi kaam karta hai). Abhi sab **fake/dummy data** pe chal raha hai. Backend team ko `/api/*` routes banane hain jo `src/types/finance.ts` jaisa data bhejein. ML team ko AI Insights aur risk scoring ka real logic banana hai. Jaise hi APIs ready hongi, main `src/constants/mock-data.ts` ka fake data hata ke real Axios calls laga dungi, aur `src/store/auth-store.ts` ka fake login real JWT se replace kar dungi — poora app tab live ho jaayega.
